@@ -1,0 +1,77 @@
+---
+import Banner from "@assets/training/header-training.jpg";
+import FoodItemStatus from "@components/FoodItemStatus.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getOrderStatus } from "@scripts/api";
+import { type OrderStatus } from "@scripts/types";
+
+const orderIdKey = "orderId";
+var orderStatus: OrderStatus = {
+    orderId: -1,
+    status: "",
+    foodStatus: [],
+};
+
+if (Astro.request.method === "POST") {
+    try {
+        let orderId = -1;
+        await Astro.request.formData().then((r) => {
+            orderId = parseInt(r.get(orderIdKey)?.valueOf() as string);
+        });
+        if (orderId != -1) {
+            const response = await getOrderStatus(orderId);
+            await response.json().then((b) => {
+                orderStatus = b;
+            });
+        }
+    } catch (error) {
+        if (error instanceof Error) {
+            console.error(error.message);
+        }
+    }
+}
+
+const orderStatusCss = `food-status-${
+    orderStatus.status.toLowerCase() == "ready" ? "ready" : "preparing"
+}`;
+---
+
+<BaseLayout pageTitle="Order Status" banner={Banner}>
+    <div id="track-order">
+        <form method="POST">
+            <label>
+                Order ID:
+                <input
+                    required
+                    class="foodItem-spinBox"
+                    type="number"
+                    min="0"
+                    name={orderIdKey}
+                />
+            </label>
+            <button class="bttn">Track</button>
+        </form>
+
+        {
+            orderStatus.orderId != -1 && (
+                <div class="food-item">
+                    <div>
+                        <h2>Order number: {orderStatus.orderId}</h2>
+                        <div class="food-item-specs">
+                            <em>
+                                <span class={orderStatusCss}>
+                                    {orderStatus.status}
+                                </span>
+                            </em>
+                        </div>
+                    </div>
+                </div>
+            )
+        }
+        {
+            orderStatus.foodStatus.map((foodItemStatus) => (
+                <FoodItemStatus foodItemStatus={foodItemStatus} />
+            ))
+        }
+    </div>
+</BaseLayout>

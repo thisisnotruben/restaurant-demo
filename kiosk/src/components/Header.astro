@@ -1,0 +1,55 @@
+---
+import BannerLogo from "@assets/lph-logos.png";
+import { type NavItem } from "@scripts/types";
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+    banner: ImageMetadata;
+}
+
+const { banner } = Astro.props;
+
+const navItems: NavItem[] = [
+    {
+        name: "Menu",
+        href: "/",
+    },
+    {
+        name: "Track order",
+        href: "/trackOrder/"
+    },
+    {
+        name: "Our history",
+        href: "/history/",
+    },
+    {
+        name: "Our Culture & Values",
+        href: "/culture/",
+    },
+    {
+        name: "Job Listings",
+        href: "/jobs/",
+    },
+    // {
+    //     name: "Training Videos",
+    //     href: "/training/",
+    // },
+];
+---
+
+<header>
+    <div id="header-banner">
+        <Image id="banner" src={banner} alt="Banner cover" />
+        <Image id="banner-logo" src={BannerLogo} alt="Banner logo"/>
+    </div>
+    <nav>
+        <div id="nav-links">
+            {
+                navItems.map((navItem) => (
+                    <a href={navItem.href}>{navItem.name}</a>
+                ))
+            }
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,82 @@
+---
+import Banner from "@assets/culture/header-culture.jpg";
+import FoodItem from "@components/FoodItem.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getFoodItems } from "@scripts/api";
+import { type FoodItem as FoodItemType } from "@scripts/types";
+
+const confirmationRoute = "/confirmation/";
+const checkoutFoodItems: [FoodItemType, string][] = [];
+
+if (Astro.request.method === "POST") {
+    try {
+        var foodItems: FoodItemType[] = [];
+        const response = await getFoodItems();
+        if (response.ok) {
+            await response.json().then((b) => {
+                foodItems = b;
+            });
+        }
+
+        const rowIds: String[] = [];
+        foodItems.map((foodItem) => rowIds.push(foodItem.id.toString()));
+
+        const data = await Astro.request.formData();
+        const dataValidated: [string, FormDataEntryValue][] = [];
+        for (let entry of data.entries()) {
+            let id = entry[0].toString();
+            let amount = entry[1].toString();
+
+            if (amount != "0" && rowIds.includes(id)) {
+                dataValidated.push(entry);
+
+                foodItems
+                    .filter((foodItem) => {
+                        return foodItem.id.toString() == id;
+                    })
+                    .map((foodItem) =>
+                        checkoutFoodItems.push([foodItem, amount]),
+                    );
+            }
+        }
+    } catch (error) {
+        if (error instanceof Error) {
+            console.error(error.message);
+        }
+    }
+}
+
+var totalCost = 0;
+checkoutFoodItems.map(
+    (order) => (totalCost += Number(order[0].cost) * Number(order[1])),
+);
+
+const totalCostFormatted = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+}).format(totalCost);
+---
+
+<BaseLayout pageTitle="Menu" banner={Banner}>
+    <div id="cart">
+        <form action={confirmationRoute} method="POST">
+            {
+                checkoutFoodItems.length == 0 && (
+                    <p>
+                        Cart is empty. Add items by ordering through the menu.
+                    </p>
+                )
+            }
+            {
+                checkoutFoodItems.map((order) => (
+                    <FoodItem
+                        foodItem={order[0]}
+                        amount={order[1]}
+                        checkout={true}
+                    />
+                ))
+            }
+            <button class="bttn">Pay {totalCostFormatted}</button>
+        </form>
+    </div>
+</BaseLayout>

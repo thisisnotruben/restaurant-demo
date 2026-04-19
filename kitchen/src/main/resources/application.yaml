@@ -1,0 +1,43 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: kitchen
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST}:5432/los_pollos_hermanos
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+  rabbitmq:
+    host: ${RABBIT_HOST}
+    port: 5672
+    username: ${RABBIT_USERNAME}
+    password: ${RABBIT_PASSWORD}
+rabbitmq:
+  exchange:
+    name: los_pollos_hermanos
+  queueFood:
+    name: food_item
+  routingFood:
+    key: los_pollos_hermanos-food_item
+  queueWorker:
+    name: worker
+  routingWorker:
+    key: los_pollos_hermanos-worker
+misc:
+  seedDataPath: classpath:seed.csv
+  workforce:
+    amount: 6
+# server:
+#   port: 8443
+#   ssl:
+#     key-store: classpath:keystore.p12
+#     key-store-password: admin123
+#     key-store-type: PKCS12
+#     key-alias: tomcat

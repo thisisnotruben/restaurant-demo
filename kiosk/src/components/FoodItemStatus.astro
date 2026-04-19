@@ -1,0 +1,25 @@
+---
+import { type FoodItemStatus } from "@scripts/types";
+
+interface Props {
+    foodItemStatus: FoodItemStatus;
+}
+
+const { foodItemStatus } = Astro.props;
+
+const orderStatusCss = `food-status-${
+    foodItemStatus.status.toLowerCase() == "ready" ? "ready" : "preparing"
+}`;
+---
+
+<div class="food-item">
+    <div>
+        <h3>{foodItemStatus.foodName}</h3>
+        <div class="food-item-specs">
+            <em><span class={orderStatusCss}>{foodItemStatus.status}</span></em>
+        </div>
+    </div>
+    <p>
+        Quantity: {foodItemStatus.quantity.toString()}
+    </p>
+</div>

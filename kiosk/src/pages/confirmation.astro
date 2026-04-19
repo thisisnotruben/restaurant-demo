@@ -1,0 +1,55 @@
+---
+import Banner from "@assets/culture/header-culture.jpg";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { sendOrder } from "@scripts/api";
+import type { Order, OrderItem, OrderReceived } from "@scripts/types";
+
+var orderId = -1;
+var status = 500;
+
+if (Astro.request.method === "POST") {
+    try {
+        const data = await Astro.request.formData();
+        const order: Order = {
+            order: [],
+        };
+
+        for (let entry of data.entries()) {
+            let orderItem: OrderItem = {
+                foodId: parseInt(entry[0].toString()),
+                quantity: parseInt(entry[1].toString()),
+            };
+            order.order.push(orderItem);
+        }
+
+        const response = await sendOrder(order);
+        status = response.status;
+        if (response.ok) {
+            await response.json().then((b) => {
+                orderId = (b as OrderReceived).orderId;
+            });
+        }
+    } catch (error) {
+        if (error instanceof Error) {
+            console.error(error.message);
+        }
+    }
+}
+---
+
+<BaseLayout pageTitle="Order Confirmation" banner={Banner}>
+    <div id="confirmation" class="quote">
+        {
+            status == 200 ? (
+                <h3>
+                    Order number: <em>{orderId}</em>
+                </h3>
+            ) : (
+                <h3>
+                    Order <em>NOT</em> Received
+                    <em>Please contact store or the front desk</em>
+                </h3>
+            )
+        }
+    </div>
+</BaseLayout>

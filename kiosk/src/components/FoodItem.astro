@@ -1,0 +1,36 @@
+---
+import { type FoodItem } from "@scripts/types";
+
+interface Props {
+    foodItem: FoodItem;
+    amount?: string;
+    checkout?: boolean;
+}
+
+const { foodItem, amount = "0", checkout = false } = Astro.props;
+---
+
+<div class="food-item">
+    <div>
+        <h3>{foodItem.name}</h3>
+        <div class="food-item-specs">
+            <span>{foodItem.category}</span>
+            <span>{foodItem.cost}</span>
+        </div>
+    </div>
+    {foodItem.description.length != 0 && <p>{foodItem.description}</p>}
+    {checkout ? 
+        <span>In cart:</span>
+        <span>{amount}</span>
+        :
+        <span>Order amount:</span>
+    }
+    <input
+        class="foodItem-spinBox"
+        type={checkout ? "hidden": "number"}
+        min="0"
+        max="100"
+        value={amount}
+        name={foodItem.id.toString()}
+    />
+</div>

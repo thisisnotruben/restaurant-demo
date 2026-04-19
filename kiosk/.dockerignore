@@ -1,0 +1,13 @@
+.astro
+.vscode
+dist
+node_modules
+.git
+.DS_Store
+
+.dockerignore
+.gitignore
+Dockerfile
+package-lock.json
+README.md
+*.log

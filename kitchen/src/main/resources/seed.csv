@@ -1,0 +1,8 @@
+name,description,category,cost,preperation_time_sec_min,preperation_time_sec_max
+Huevos Rancheros,,Rancheros Platters,5.99,7,10
+Carne Adovada Rancheros,Huevos Rancheros with came adovada,Rancheros Platters,6.75,7,11
+Taco Rancheros,Huevos Rancheros with seasoned ground beef on corn tortillas,Rancheros Platters,6.75,7,15
+Enchilada Rancheros,Huevos Rancheros with two enchiladas,Rancheros Platters,6.75,3,11
+Two Egg Special (w/meat),"Two eggs, panfried potatoes, choice of HAM, SAUSAGE or BACON & choice of white or wheat toast",American Platters,5.99,4,10
+Omelettes-(4 eggs) ,Comes with panfried potatoes & choice of white or wheat toast,American Platters,6.75,6,7
+2+4+4,"Two eggs, four silver dollar pancakes, four slices of bacon & panfried potatoes",American Platters,6.99,3,12

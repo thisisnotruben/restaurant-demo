@@ -1,0 +1,43 @@
+---
+import Culture1 from "@assets/culture/culture-1.jpg";
+import Culture2 from "@assets/culture/culture-2.jpg";
+import Banner from "@assets/culture/header-culture.jpg";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+---
+
+<BaseLayout pageTitle="Our Culture & Values" banner={Banner}>
+    <div class="grid" id="culture">
+        <div class="column">
+            <Image
+                src={Culture1}
+                alt="Culture 1 image"
+                width={416}
+                height={333}
+            />
+            <p class="quote">
+                We know how important it is to feed your family right, and we
+                hold those values near and dear to our heart. Every meal we feed
+                you will be FLAVORFUL, WARM, FRESH, and filled with LOVE and
+                CARE. That is our promise to you.
+                <br />
+                <br />
+                Our motto: "Los Pollos Hermanos! Taste the Family!"
+            </p>
+        </div>
+        <div class="column">
+            <p class="quote">
+                Los Pollos Hermanos knows what family tastes like and we bring
+                that warmth and goodness into our food every single day. We
+                always have something delicious cooking, be it our crispy fried
+                chicken, new spicy curly fries, or delicious dipping sauces.
+            </p>
+            <Image
+                src={Culture2}
+                alt="Culture 2 image"
+                width={416}
+                height={333}
+            />
+        </div>
+    </div>
+</BaseLayout>

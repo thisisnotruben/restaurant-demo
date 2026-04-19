@@ -1,0 +1,61 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4.2.5-management-alpine
+    container_name: message
+    environment:
+      RABBITMQ_DEFAULT_USER: &VAR_RABBITMQ_DEFAULT_USER admin
+      RABBITMQ_DEFAULT_PASS: &VAR_RABBITMQ_DEFAULT_PASS admin123
+    networks:
+      - backend
+    ports:
+      - 15672:15672 # exposing these ports for dev only
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      start_period: 5s
+  db:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      POSTGRES_DB: los_pollos_hermanos
+      POSTGRES_USER: &VAR_POSTGRES_USER admin
+      POSTGRES_PASSWORD: &VAR_POSTGRES_PASSWORD admin123
+      PGUSER: *VAR_POSTGRES_USER
+    networks:
+      - backend
+    ports:
+      - 5432:5432 # exposing these ports for dev only
+    healthcheck:
+      test: pg_isready -U admin -d los_pollos_hermanos
+      start_period: 5s
+  kitchen:
+    build: kitchen
+    container_name: kitchen
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_USER: *VAR_POSTGRES_USER
+      POSTGRES_PASSWORD: *VAR_POSTGRES_PASSWORD
+      RABBIT_HOST: rabbitmq
+      RABBIT_USERNAME: *VAR_RABBITMQ_DEFAULT_USER
+      RABBIT_PASSWORD: *VAR_RABBITMQ_DEFAULT_PASS
+    networks:
+      - backend
+      - frontend
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+  kiosk:
+    build: kiosk
+    container_name: kiosk
+    ports:
+      - 8080:4321
+    networks:
+      - frontend
+    depends_on:
+      - kitchen
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge

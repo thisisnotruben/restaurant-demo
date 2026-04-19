@@ -1,0 +1,40 @@
+---
+import Banner from "@assets/history/header-history.jpg";
+import History1 from "@assets/history/history-1.jpg";
+import History2 from "@assets/history/history-2.jpg";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+---
+
+<BaseLayout pageTitle="Our History" banner={Banner}>
+    <div class="grid" id="history">
+        <div class="column">
+            <p class="quote">
+                Los Pollos Hermanos is a fast-growing casual family restaurant
+                founded by Gus Fring and his business partner Max Arciniega.
+                Together, the "chicken brothers" made a name for themselves and
+                their small-town eatery by using authentic flavors and spices to
+                make the tastiest chicken south of the border.
+            </p>
+            <Image
+                src={History1}
+                alt="History 1 image"
+                width={416}
+                height={234}
+            />
+        </div>
+        <div class="column">
+            <Image
+                src={History2}
+                alt="History 2 image"
+                width={416}
+                height={321.1}
+            />
+            <p class="quote">
+                Since then, Los Pollos Hermanos has opened our doors in the
+                United States, serving families just like yours. And we look
+                forward to continued growth!
+            </p>
+        </div>
+    </div>
+</BaseLayout>

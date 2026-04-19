@@ -1,0 +1,29 @@
+---
+import Banner from "@assets/culture/header-culture.jpg";
+import FoodItem from "@components/FoodItem.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getFoodItems } from "@scripts/api";
+import { type FoodItem as FoodItemType, type NavItem } from "@scripts/types";
+
+const navCart: NavItem = {
+    name: "Checkout",
+    href: "/cart/",
+};
+
+var foodItems: FoodItemType[] = [];
+const response = await getFoodItems();
+if (response.ok) {
+    await response.json().then((b) => {
+        foodItems = b;
+    });
+}
+---
+
+<BaseLayout pageTitle="Menu" banner={Banner}>
+    <div id="menu">
+        <form action={navCart.href} method="POST">
+            {foodItems.map((foodItem) => <FoodItem foodItem={foodItem} />)}
+            <button class="bttn">{navCart.name}</button>
+        </form>
+    </div>
+</BaseLayout>
