@@ -12,6 +12,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -34,7 +35,7 @@ public class OrderItem {
     @JoinColumn(name = "order_id")
     private CustomerOrder customerOrder;
 
-    @ManyToOne
+    @OneToOne
     @MapsId("foodItemId")
     @JoinColumn(name = "food_id")
     private FoodItem foodItem;

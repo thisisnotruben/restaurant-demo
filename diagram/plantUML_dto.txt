@@ -1,0 +1,6 @@
+@startuml
+json WorkDto {
+    "orderId": "number",
+    "foodId" : "number"
+}
+@enduml

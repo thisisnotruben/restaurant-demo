@@ -1,10 +1,9 @@
-FROM gradle:latest AS build
-COPY --chown=gradle:gradle . /home/gradle/src
-WORKDIR /home/gradle/src
-RUN gradle build
-
 FROM eclipse-temurin:25-jre
-COPY --from=build /home/gradle/src/build/libs/*.jar /opt/app.jar
+
+ARG JAR_PATH=./
+ARG JAR_NAME=kitchen-1.0.0
+
+COPY ${JAR_PATH}${JAR_NAME}.jar /opt/app.jar
 
 EXPOSE 8080
 ENTRYPOINT java -jar /opt/app.jar

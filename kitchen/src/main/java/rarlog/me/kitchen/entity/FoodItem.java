@@ -1,7 +1,6 @@
 package rarlog.me.kitchen.entity;
 
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.Random;
 
 import com.opencsv.bean.CsvBindByName;
@@ -11,7 +10,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -26,8 +25,8 @@ public class FoodItem {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
-    @OneToMany(mappedBy = "foodItem")
-    private List<OrderItem> orderItems;
+    @OneToOne(mappedBy = "foodItem")
+    private OrderItem orderItem;
 
     @CsvBindByName
     @Column(nullable = false, length = 500)

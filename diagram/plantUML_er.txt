@@ -1,0 +1,32 @@
+@startuml
+entity food_item {
+  id: integer <<PK>>
+  --
+  name: varchar
+  description: varchar
+  category: varchar
+  cost: decimal
+  preperation_time_sec_min: integer
+  preperation_time_sec_max: integer
+}
+
+entity order_item {
+    order_id: integer <<FK>>
+    food_id: integer <<FK>>
+    --
+    quantity: integer
+    quantity_made: integer
+    cost: decimal
+    status: varchar
+}
+
+entity customer_order {
+    id: integer <<PK>>
+    --
+    date_time: timestamp
+    status: varchar
+}
+
+order_item |o--|| food_item
+order_item }|--|| customer_order
+@enduml

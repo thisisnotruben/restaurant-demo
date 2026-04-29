@@ -1,0 +1,23 @@
+@startuml
+autonumber
+
+actor       Customer    as customer
+entity      Kiosk       as frontend
+boundary    Kitchen     as backend
+database    Database    as db
+queue       Queue       as rabbit
+
+customer -> frontend : Orders from kiosk
+activate customer #FFBBBB
+frontend -> backend  : sends order via\nREST call
+backend  -> db       : Aggregates & saves to\n**customer_order** / **order_item** 
+backend  -> rabbit   : Pushes work from **order_item** for\nworkers can start preparing the order
+
+loop Until empty
+    backend -> rabbit : **Workers** pop work\nand prepare food fom queue
+    backend -> db     : **Workers** update **order_item**\non status
+end
+
+customer -> frontend  : Can check on the\nstatus of order anytime
+deactivate customer
+@enduml
